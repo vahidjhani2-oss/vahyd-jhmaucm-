@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آکادمی کد - پلتفرم کامل آموزش برنامه‌نویسی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-php.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-html.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; }
+        .gradient-main { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .gradient-orange { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .gradient-green { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .gradient-purple { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+        .mobile-menu { transform: translateX(100%); transition: all 0.3s; }
+        .mobile-menu.open { transform: translateX(0); }
+    </style>
+</head>
+<body class="min-h-screen">
+
+<!-- Navigation -->
+<nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center">
+            <i class="fas fa-laptop-code text-3xl text-purple-600 mr-4"></i>
+            <a href="#" onclick="showPage('index')" class="text-2xl font-bold text-gray-800">آکادمی کد</a>
+        </div>
+        <div class="hidden md:flex gap-6">
+            <a href="#" onclick="showPage('index')" class="font-bold text-gray-700 hover:text-purple-600">خانه</a>
+            <a href="#" onclick="showPage('free')" class="font-bold text-gray-700 hover:text-green-600">دوره‌های رایگان</a>
+            <a href="#" onclick="showPage('store')" class="font-bold text-gray-700 hover:text-orange-600">فروشگاه</a>
+            <a href="#" onclick="showPage('dashboard')" class="font-bold text-gray-700 hover:text-blue-600">داشبورد</a>
+            <button onclick="showPage('login')" id="loginBtn" class="px-6 py-2 bg-purple-600 text-white rounded-lg font-bold hover:bg-purple-700">ورود</button>
+            <button onclick="showPage('register')" id="registerBtn" class="px-6 py-2 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700">ثبت‌نام</button>
+        </div>
+        <button onclick="toggleMobileMenu()" class="md:hidden text-2xl">
+            <i class="fas fa-bars"></i>
+        </button>
+    </div>
+    <div id="mobileMenu" class="mobile-menu md:hidden bg-white shadow-lg absolute top-full right-0 w-64 h-screen p-6">
+        <button onclick="toggleMobileMenu()" class="text-2xl mb-8"><i class="fas fa-times"></i></button>
+        <a href="#" onclick="showPage('index'); toggleMobileMenu()" class="block py-4 font-bold text-gray-700 hover:text-purple-600">خانه</a>
+        <a href="#" onclick="showPage('free'); toggleMobileMenu()" class="block py-4 font-bold text-gray-700 hover:text-green-600">دوره‌های رایگان</a>
+        <a href="#" onclick="showPage('store'); toggleMobileMenu()" class="block py-4 font-bold text-gray-700 hover:text-orange-600">فروشگاه</a>
+        <a href="#" onclick="showPage('dashboard'); toggleMobileMenu()" class="block py-4 font-bold text-gray-700 hover:text-blue-600">داشبورد</a>
+        <button onclick="showPage('login'); toggleMobileMenu()" id="mobileLogin" class="w-full px-6 py-3 bg-purple-600 text-white rounded-lg font-bold hover:bg-purple-700 mt-4">ورود</button>
+        <button onclick="showPage('register'); toggleMobileMenu()" id="mobileRegister" class="w-full px-6 py-3 bg-green-600 text-white rounded-lg font-bold hover:bg-green-700 mt-4">ثبت‌نام</button>
+    </div>
+</nav>
+
+<!-- Main Content -->
+<div id="mainContent" class="container mx-auto px-6 py-12">
+    <!-- INDEX PAGE -->
+    <div id="indexPage">
+        <div class="text-center mb-20">
+            <h1 class="text-6xl md:text-7xl font-black bg-gradient-to-r from-purple-600 via-pink-600 to-orange-600 bg-clip-text text-transparent mb-8">
+                آکادمی کد
+            </h1>
+            <p class="text-2xl text-gray-700 mb-12 max-w-3xl mx-auto">بهترین دوره‌های برنامه‌نویسی با ۱۰۶ دوره تخصصی از مبتدی تا حرفه‌ای</p>
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-16">
+                <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all">
+                    <div class="text-4xl text-green-600 mb-4"><i class="fas fa-book"></i></div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">۱۰۶ دوره</h3>
+                    <p class="text-gray-600">همه زبان‌های برنامه‌نویسی</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all">
+                    <div class="text-4xl text-blue-600 mb-4"><i class="fas fa-users"></i></div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">۱۰۰K+ دانشجو</h3>
+                    <p class="text-gray-600">جامعه فعال برنامه‌نویسان</p>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all">
+                    <div class="text-4xl text-purple-600 mb-4"><i class="fas fa-award"></i></div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">۹۸٪ رضایت</h3>
+                    <p class="text-gray-600">کیفیت تضمینی آموزش</p>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="#" onclick="showPage('register')" class="px-12 py-6 bg-gradient-to-r from-green-600 to-emerald-600 text-2xl text-white rounded-2xl font-bold shadow-2xl hover:shadow-4xl hover:scale-105 transition-all">شروع رایگان</a>
+                <a href="#" onclick="showPage('store')" class="px-12 py-6 bg-gradient-to-r from-purple-600 to-pink-600 text-2xl text-white rounded-2xl font-bold shadow-2xl hover:shadow-4xl hover:scale-105 transition-all">مشاهده فروشگاه</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- REGISTER PAGE -->
+    <div id="registerPage" class="max-w-md mx-auto hidden">
+        <div class="bg-white p-12 rounded-3xl shadow-2xl">
+            <div class="text-center mb-12">
+                <i class="fas fa-user-plus text-6xl text-green-600 mb-6"></i>
+                <h2 class="text-4xl font-bold text-gray-800 mb-2">ثبت‌نام</h2>
+                <p class="text-gray-600">عضو آکادمی کد شوید</p>
+            </div>
+            <form onsubmit="register(event)">
+                <div class="mb-8">
+                    <label class="block text-xl font-bold text-gray-800 mb-4">نام و نام خانوادگی</label>
+                    <input type="text" id="regName" required class="w-full p-4 border border-gray-300 rounded-2xl text-xl focus:ring-4 focus:ring-green-500 focus:border-transparent">
+                </div>
+                <div class="mb-8">
+                    <label class="block text-xl font-bold text-gray-800 mb-4">شماره موبایل</label>
+                    <input type="tel" id="regPhone" required class="w-full p-4 border border-gray-300 rounded-2xl text-xl focus:ring-4 focus:ring-green-500 focus:border-transparent">
+                </div>
+                <div class="mb-12">
+                    <label class="block text-xl font-bold text-gray-800 mb-4">رمز عبور</label>
+                    <input type="password" id="regPassword" required class="w-full p-4 border border-gray-300 rounded-2xl text-xl focus:ring-4 focus:ring-green-500 focus:border-transparent">
+                </div>
+                <button type="submit" class="w-full py-6 bg-gradient-to-r from-green-600 to-emerald-600 text-2xl text-white rounded-2xl font-bold shadow-2xl hover:shadow-4xl hover:scale-105 transition-all">ثبت‌نام</button>
+            </form>
+            <p class="text-center mt-8">
+                <a href="#" onclick="showPage('login')" class="text-blue-600 font-bold">قبلاً ثبت‌نام کرده‌اید؟ ورود</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="max-w-md mx-auto hidden">
+        <div class="bg-white p-12 rounded-3xl shadow-2xl">
+            <div class="text-center mb-12">
+                <i class="fas fa-sign-in-alt text-6xl text-purple-600 mb-6"></i>
+                <h2 class="text-4xl font-bold text-gray-800 mb-2">ورود</h2>
+                <p class="text-gray-600">به حساب کاربری خود وارد شوید</p>
+            </div>
+            <form onsubmit="login(event)">
+                <div class="mb-8">
+                    <label class="block text-xl font-bold text-gray-800 mb-4">شماره موبایل</label>
+                    <input type="tel" id="loginPhone" required class="w-full p-4 border border-gray-300 rounded-2xl text-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent">
+                </div>
+                <div class="mb-12">
+                    <label class="block text-xl font-bold text-gray-800 mb-4">رمز عبور</label>
+                    <input type="password" id="loginPassword" required class="w-full p-4 border border-gray-300 rounded-2xl text-xl focus:ring-4 focus:ring-purple-500 focus:border-transparent">
+                </div>
+                <button type="submit" class="w-full py-6 bg-gradient-to-r from-purple-600 to-pink-600 text-2xl text-white rounded-2xl font-bold shadow-2xl hover:shadow-4xl hover:scale-105 transition-all">ورود</button>
+            </form>
+            <div class="mt-8 p-4 bg-gray-100 rounded-2xl">
+                <p class="font-bold text-gray-800">تست:</p>
+                <p>۰۹۱۲۳۴۵۶۷۸۹ / ۱۲۳۴۵۶</p>
+            </div>
+            <p class="text-center mt-8">
+                <a href="#" onclick="showPage('register')" class="text-green-600 font-bold">حساب کاربری ندارید؟ ثبت‌نام</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- FREE COURSES -->
+    <div id="freePage" class="hidden">
+        <h1 class="text-5xl font-bold text-gray-800 mb-16 text-center bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">دوره‌های رایگان</h1>
+        <div class="course-grid">
+            <div class="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all cursor-pointer" onclick="showCourse('html')">
+                <div class="w-24 h-24 bg-gradient-to-br from-orange-400 to-red-500 mx-auto mb-8 rounded-2xl flex items-center justify-center">
+                    <i class="fab fa-html5 text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">HTML5 کامل</h3>
+                <div class="text-center">
+                    <span class="px-4 py-2 bg-green-100 text-green-800 rounded-full font-bold">رایگان</span>
+                </div>
+            </div>
+            <div class="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all cursor-pointer" onclick="showCourse('css')">
+                <div class="w-24 h-24 bg-gradient-to-br from-blue-400 to-cyan-500 mx-auto mb-8 rounded-2xl flex items-center justify-center">
+                    <i class="fab fa-css3-alt text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">CSS3 پیشرفته</h3>
+                <div class="text-center">
+                    <span class="px-4 py-2 bg-green-100 text-green-800 rounded-full font-bold">رایگان</span>
+                </div>
+            </div>
+            <div class="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all cursor-pointer" onclick="showCourse('sql')">
+                <div class="w-24 h-24 bg-gradient-to-br from-blue-600 to-blue-800 mx-auto mb-8 rounded-2xl flex items-center justify-center">
+                    <i class="fas fa-database text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">SQL و MySQL</h3>
+                <div class="text-center">
+                    <span class="px-4 py-2 bg-green-100 text-green-800 rounded-full font-bold">رایگان</span>
+                </div>
+            </div>
+            <div class="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all cursor-pointer" onclick="showCourse('flutter')">
+                <div class="w-24 h-24 bg-gradient-to-br from-purple-400 to-pink-500 mx-auto mb-8 rounded-2xl flex items-center justify-center">
+                    <i class="fab fa-flutter text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Flutter مقدماتی</h3>
+                <div class="text-center">
+                    <span class="px-4 py-2 bg-green-100 text-green-800 rounded-full font-bold">رایگان</span>
+                </div>
+            </div>
+            <div class="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all cursor-pointer" onclick="showCourse('git')">
+                <div class="w-24 h-24 bg-gradient-to-br from-gray-600 to-gray-800 mx-auto mb-8 rounded-2xl flex items-center justify-center">
+                    <i class="fab fa-git-alt text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">Git & GitHub</h3>
+                <div class="text-center">
+                    <span class="px-4 py-2 bg-green-100 text-green-800 rounded-full font-bold">رایگان</span>
+                </div>
+            </div>
+            <div class="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all cursor-pointer" onclick="showCourse('linux')">
+                <div class="w-24 h-24 bg-gradient-to-br from-green-600 to-emerald-700 mx-auto mb-8 rounded-2xl flex items-center justify-center">
+                    <i class="fab fa-linux text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4 text-center">ترمینال لینوکس</h3>
+                <div class="text-center">
+                    <span class="px-4 py-2 bg-green-100 text-green-800 rounded-full font-bold">رایگان</span>
+                </div>
+            </div>
+        </div>
+        <div class="text-center mt-20">
+            <a href="#" onclick="showPage('store')" class="px-12 py-6 bg-gradient-to-r from-orange-600 to-red-600 text-2xl text-white rounded-2xl font-bold shadow-2xl hover:shadow-4xl hover:scale-105 transition-all">مشاهده ۱۰۰ دوره پولی</a>
+        </div>
+    </div>
+
+    <!-- STORE PAGE -->
+    <div id="storePage" class="hidden">
+        <h1 class="text-5xl font-bold text-gray-800 mb-16 text-center bg-gradient-to-r from-orange-600 to-red-600 bg-clip-text text-transparent">فروشگاه دوره‌ها (۱۰۰ دوره)</h1>
+        <div class="mb-12 flex justify-center gap-4">
+            <button onclick="filterStore('all')" class="px-8 py-4 bg-purple-600 text-white rounded-2xl font-bold hover:bg-purple-700">همه</button>
+            <button onclick="filterStore('frontend')" class="px-8 py-4 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700">فرانت‌اند</button>
+            <button onclick="filterStore('backend')" class="px-8 py-4 bg-green-600 text-white rounded-2xl font-bold hover:bg-green-700">بک‌اند</button>
+            <button onclick="filterStore('mobile')" class="px-8 py-4 bg-purple-600 text-white rounded-2xl font-bold hover:bg-purple-700">موبایل</button>
+        </div>
+        <div id="storeGrid" class="course-grid">
+            <!-- Generated by JS -->
+        </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div id="dashboardPage" class="hidden">
+        <div class="text-center mb-20">
+            <h1 class="text-6xl font-bold text-gray-800 mb-6">خوش آمدید <span id="dashUserName" class="text-purple-600"></span></h1>
+            <div class="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-16">
+                <div class="bg-gradient-to-br from-green-500 to-emerald-600 p-8 rounded-2xl text-white shadow-2xl">
+                    <div class="text-4xl font-bold mb-2" id="dashTotalCourses">0</div>
+                    <div>دوره‌های خریده شده</div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-500 to-cyan-600 p-8 rounded-2xl text-white shadow-2xl">
+                    <div class="text-4xl font-bold mb-2" id="dashProgress">0%</div>
+                    <div>پیشرفت کل</div>
+                </div>
+                <div class="bg-gradient-to-br from-purple-500 to-pink-600 p-8 rounded-2xl text-white shadow-2xl">
+                    <div class="text-4xl font-bold mb-2">₿ 250K</div>
+                    <div>اعتبار کیف پول</div>
+                </div>
+            </div>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="purchasedCoursesGrid">
+            <!-- Dynamic -->
+        </div>
+    </div>
+
+    <!-- COURSE PAGE -->
+    <div id="coursePage" class="hidden">
+        <div class="flex min-h-screen">
+            <!-- Sidebar -->
+            <div class="w-full md:w-80 bg-white shadow-2xl p-8">
+                <div class="text-center mb-12">
+                    <div class="w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 mx-auto mb-6 rounded-2xl flex items-center justify-center">
+                        <i id="courseIcon" class="fas fa-code text-2xl text-white"></i>
+                    </div>
+                    <h2 id="courseTitle" class="text-3xl font-bold text-gray-800 mb-2"></h2>
+                    <div id="courseStatus" class="px-4 py-2 bg-green-100 text-green-800 rounded-full inline-block font-bold">در دسترس</div>
+                </div>
+                <div class="space-y-4 mb-12">
+                    <a href="#" onclick="goToLesson(1)" class="flex items-center p-4 rounded-2xl hover:bg-gray-100 transition-all w-full">
+                        <span class="w-8 text-right">1</span>
+                        <span class="font-bold text-gray-800 ml-4">مقدمه</span>
+                    </a>
+                    <a href="#" onclick="goToLesson(2)" class="flex items-center p-4 rounded-2xl hover:bg-gray-100 transition-all w-full">
+                        <span class="w-8 text-right">2</span>
+                        <span class="font-bold text-gray-800 ml-4">نصب و راه‌اندازی</span>
+                    </a>
+                    <a href="#" onclick="goToLesson(3)" class="flex items-center p-4 rounded-2xl hover:bg-gray-100 transition-all w-full">
+                        <span class="w-8 text-right">3</span>
+                        <span class="font-bold text-gray-800 ml-4">مفاهیم پایه</span>
+                    </a>
+                    <a href="#" onclick="goToLesson(4)" class="flex items-center p-4 rounded-2xl hover:bg-gray-100 transition-all w-full">
+                        <span class="w-8 text-right">4</span>
+                        <span class="font-bold text-gray-800 ml-4">پروژه عملی</span>
+                    </a>
+                </div>
+                <div class="space-y-4">
+                    <button onclick="downloadPDF()" class="w-full py-4 bg-gradient-to-r from-blue-600 to-cyan-600 text-white rounded-2xl font-bold hover:shadow-xl transition-all">
+                        <i class="fas fa-download mr-3"></i>دانلود PDF
+                    </button>
+                    <button onclick="logout()" class="w-full py-4 bg-gray-600 text-white rounded-2xl font-bold hover:bg-gray-700 transition-all">
+                        <i class="fas fa-sign-out-alt mr-3"></i>خروج
+                    </button>
+                </div>
+            </div>
+            <!-- Content -->
+            <div class="flex-1 p-12">
+                <div id="lessonContent">
+                    <!-- Dynamic content -->
+                </div>
+                <div class="flex gap-4 mt-12">
+                    <button onclick="prevLesson()" class="px-8 py-4 bg-gray-200 rounded-2xl font-bold hover:bg-gray-300">درس قبل</button>
+                    <button onclick="nextLesson()" class="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-2xl font-bold hover:shadow-xl">درس بعد</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+let currentPage = 'index';
+let currentCourse = '';
+let currentLesson = 1;
+let courses = [];
+
+// Initialize 106 courses
+function initCourses() {
+    const courseTypes = [
+        {name: 'جاوااسکریپت', icon: 'fab fa-js-square', color: 'from-yellow-400 to-orange-500', category: 'frontend'},
+        {name: 'React', icon: 'fab fa-react', color: 'from-blue-400 to-cyan-500', category: 'frontend'},
+        {name: 'Node.js', icon: 'fab fa-node-js', color: 'from-green-400 to-emerald-500', category: 'backend'},
+        {name: 'Python', icon: 'fab fa-python', color: 'from-indigo-400 to-purple-500', category: 'backend'},
+        {name: 'Flutter', icon: 'fab fa-flutter', color: 'from-pink-400 to-rose-500', category: 'mobile'},
+        {name: 'PHP Laravel', icon: 'fab fa-php', color: 'from-purple-500 to-violet-600', category: 'backend'},
+        {name: 'Java', icon: 'fab fa-java', color: 'from-orange-500 to-red-500', category: 'backend'},
+        {name: 'C#', icon: 'fab fa-microsoft', color: 'from-blue-600 to-indigo-700', category: 'backend'},
+        {name: 'Go', icon: 'fab fa-golang', color: 'from-gray-400 to-gray-600', category: 'backend'},
+        {name: 'SQL', icon: 'fas fa-database', color: 'from-blue-500 to-cyan-600', category: 'database'}
+    ];
+
+    courses = [];
+    for(let i = 0; i < 100; i++) {
+        const base = courseTypes[i % 10];
+        courses.push({
+            id: `course-${i+1}`,
+            name: `${base.name} - سطح ${['مبتدی', 'متوسط', 'پیشرفته'][i % 3]}`,
+            price: 500000 + (i * 5000),
+            category: base.category,
+            icon: base.icon,
+            color: base.color
+        });
+    }
+}
+
+// Show Page Function
+function showPage(page) {
+    document.querySelectorAll('#mainContent > div').forEach(div => div.classList.add('hidden'));
+    document.getElementById(page + 'Page').classList.remove('hidden');
+    currentPage = page;
+    
+    if(page === 'store') renderStore();
+    if(page === 'dashboard') renderDashboard();
+    
+    // Update nav buttons
+    if(localStorage.getItem('userLoggedIn')) {
+        document.getElementById('loginBtn').style.display = 'none';
+        document.getElementById('registerBtn').style.display = 'none';
+        document.querySelectorAll('#loginBtn, #mobileLogin').forEach(btn => btn.closest('a, button').style.display = 'none');
+    } else {
+        document.getElementById('loginBtn').style.display = 'inline-block';
+        document.getElementById('registerBtn').style.display = 'inline-block';
+    }
+}
+
+// Register
+function register(e) {
+    e.preventDefault();
+    const name = document.getElementById('regName').value;
+    const phone = document.getElementById('regPhone').value;
+    const password = document.getElementById('regPassword').value;
+    
+    localStorage.setItem('userName', name);
+    localStorage.setItem('userPhone', phone);
+    localStorage.setItem('userPassword', password);
+    localStorage.setItem('userLoggedIn', 'true');
+    
+    alert('ثبت‌نام با موفقیت انجام شد!');
+    showPage('index');
+}
+
+// Login
+function login(e) {
+    e.preventDefault();
+    const phone = document.getElementById('loginPhone').value;
+    const password = document.getElementById('loginPassword').value;
+    
+    const storedPhone = localStorage.getItem('userPhone');
+    const storedPassword = localStorage.getItem('userPassword');
+    
+    if(phone === '09123456789' && password === '123456' || phone === storedPhone && password === storedPassword) {
+        localStorage.setItem('userLoggedIn', 'true');
+        alert('ورود موفقیت‌آمیز!');
+        showPage('index');
+    } else {
+        alert('شماره موبایل یا رمز عبور اشتباه است!');
+    }
+}
+
+// Logout
+function logout() {
+    localStorage.removeItem('userLoggedIn');
+    showPage('index');
+}
+
+// Render Store
+function renderStore(filter = 'all') {
+    const grid = document.getElementById('storeGrid');
+    grid.innerHTML = courses.filter(course => filter === 'all' || course.category === filter)
+        .map(course => `
+            <div class="bg-white p-10 rounded-3xl shadow-xl hover:shadow-2xl transition-all cursor-pointer group" onclick="buyCourse('${course.id}')">
+                <div class="w-28 h-28 ${course.color} mx-auto mb-8 rounded-3xl flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all">
+                    <i class="${course.icon} text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">${course.name}</h3>
+                <div class="text-4xl font-black text-orange-600 mb-6 text-center">${course.price.toLocaleString()} تومان</div>
+                <div class="text-center">
+                    <span class="px-6 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-2xl font-bold shadow-xl hover:shadow-2xl hover:scale-105 transition-all cursor-pointer mx-2">خرید</span>
+                    <span class="px-6 py-3 bg-gray-200 text-gray-700 rounded-2xl font-bold shadow-lg hover:shadow-xl transition-all cursor-pointer mx-2" onclick="event.stopPropagation(); alert('به زودی')">نمونه</span>
+                </div>
+            </div>
+        `).join('');
+}
+
+// Buy Course (ZarinPal Simulation)
+function buyCourse(courseId) {
+    if(!localStorage.getItem('userLoggedIn')) {
+        alert('لطفاً ابتدا وارد شوید');
+        showPage('login');
+        return;
+    }
+    
+    // Simulate ZarinPal - In production replace with real API
+    const course = courses.find(c => c.id === courseId);
+    const discountPrice = course.price * 0.7;
+    
+    const authority = 'TEST-' + Date.now();
+    localStorage.setItem('pendingPayment', JSON.stringify({
+        courseId: courseId,
+        authority: authority,
+        price: discountPrice,
+        status: 'success' // Simulate success
+    }));
+    
+    alert(`پرداخت ${discountPrice.toLocaleString()} تومان برای ${course.name} با موفقیت انجام شد!\nAuthority: ${authority}`);
+    
+    // Add to purchases
+    const purchases = JSON.parse(localStorage.getItem('purchases') || '[]');
+    purchases.push({id: courseId, date: new Date().toISOString()});
+    localStorage.setItem('purchases', JSON.stringify(purchases));
+    
+    showPage('dashboard');
+}
+
+// Filter Store
+function filterStore(category) {
+    renderStore(category);
+}
+
+// Render Dashboard
+function renderDashboard() {
+    const userName = localStorage.getItem('userName') || 'کاربر عزیز';
+    document.getElementById('dashUserName').textContent = userName;
+    
+    const purchases = JSON.parse(localStorage.getItem('purchases') || '[]');
+    document.getElementById('dashTotalCourses').textContent = purchases.length;
+    
+    const grid = document.getElementById('purchasedCoursesGrid');
+    if(purchases.length === 0) {
+        grid.innerHTML = '<div class="col-span-full text-center py-20"><h3 class="text-3xl font-bold text-gray-600 mb-4">هیچ دوره‌ای خریداری نشده</h3><a href="#" onclick="showPage(\'store\')" class="px-8 py-4 bg-orange-600 text-white rounded-2xl font-bold">خرید دوره</a></div>';
+    } else {
+        grid.innerHTML = purchases.map(purchase => {
+            const course = courses.find(c => c.id === purchase.id);
+            return `
+                <div class="bg-gradient-to-br ${course.color} p-10 rounded-3xl text-white shadow-2xl hover:shadow-4xl transition-all cursor-pointer" onclick="showCourse('${purchase.id}')">
+                    <i class="${course.icon} text-4xl mb-6"></i>
+                    <h3 class="text-2xl font-bold mb-6">${course.name}</h3>
+                    <div class="w-full bg-white/20 rounded-2xl h-4 mb-6">
+                        <div class="bg-white h-4 rounded-2xl" style="width: ${75 + Math.random()*25}%"></div>
+                    </div>
+                    <span class="px-6 py-3 bg-white/20 text-white rounded-xl font-bold">ادامه</span>
+                </div>
+            `;
+        }).join('');
+    }
+}
+
+// Course Functions
+function showCourse(courseId) {
+    if(!localStorage.getItem('userLoggedIn')) {
+        alert('لطفاً وارد شوید');
+        showPage('login');
+        return;
+    }
+    
+    const isFree = ['html', 'css', 'sql', 'flutter', 'git', 'linux'].includes(courseId);
+    const isPurchased = JSON.parse(localStorage.getItem('purchases') || '[]').some(p => p.id === courseId);
+    
+    if(!isFree && !isPurchased) {
+        alert('این دوره خریداری نشده است');
+        showPage('store');
+        return;
+    }
+    
+    currentCourse = courseId;
+    currentLesson = 1;
+    showPage('course');
+    loadCourse();
+}
+
+function loadCourse() {
+    const coursesData = {
+        'html': {title: 'HTML5 کامل', icon: 'fab fa-html5', color: 'text-orange-600'},
+        'css': {title: 'CSS3 پیشرفته', icon: 'fab fa-css3-alt', color: 'text-blue-600'},
+        'sql': {title: 'SQL و MySQL', icon: 'fas fa-database', color: 'text-cyan-600'},
+        'flutter': {title: 'Flutter مقدماتی', icon: 'fab fa-flutter', color: 'text-pink-600'},
+        'git': {title: 'Git & GitHub', icon: 'fab fa-git-alt', color: 'text-gray-700'},
+        'linux': {title: 'ترمینال لینوکس', icon: 'fab fa-linux', color: 'text-green-600'}
+    };
+    
+    const course = coursesData[currentCourse] || {title: currentCourse.toUpperCase(), icon: 'fas fa-code', color: 'text-purple-600'};
+    document.getElementById('courseTitle').textContent = course.title;
+    document.getElementById('courseIcon').className = course.icon;
+    document.getElementById('courseIcon').parentElement.className = `w-20 h-20 bg-gradient-to-br from-orange-500 to-red-600 mx-auto mb-6 rounded-2xl flex items-center justify-center ${course.color}`;
+    
+    const lessons = {
+        1: `<h1 class="text-4xl font-bold text-gray-800 mb-8">مقدمه</h1>
+            <p class="text-xl text-gray-700 mb-12 leading-relaxed">به دوره <strong>${course.title}</strong> خوش آمدید! در این دوره با مفاهیم پایه و پیشرفته آشنا خواهید شد.</p>
+            <div class="bg-gray-900 text-green-400 p-8 rounded-2xl">
+<pre><code class="language-${currentCourse}">console.log("سلام آکادمی کد!");</code></pre>
+            </div>`,
+        2: `<h1 class="text-4xl font-bold text-gray-800 mb-8">نصب و راه‌اندازی</h1>
+            <div class="bg-blue-50 p-8 rounded-2xl mb-8">
+                <h3 class="text-2xl font-bold text-blue-800 mb-4">مراحل نصب:</h3>
+                <ol class="text-xl space-y-2">
+                    <li>دانلود آخرین نسخه</li>
+                    <li>نصب با دستور <code>npm install</code></li>
+                    <li>راه‌اندازی سرور</li>
+                </ol>
+            </div>
+<pre><code class="language-bash">npm install -g create-react-app
+create-react-app my-app
+cd my-app
+npm start</code></pre>`,
+        3: `<h1 class="text-4xl font-bold text-gray-800 mb-8">مفاهیم پایه</h1>
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-green-50 p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-green-800 mb-4">متغیرها</h3>
+<pre><code class="language-javascript">let name = "آکادمی کد";
+const PI = 3.14;
+var oldWay = true;</code></pre>
+                </div>
+                <div class="bg-purple-50 p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-purple-800 mb-4">توابع</h3>
+<pre><code class="language-javascript">function hello(name) {
+    return \`سلام \${name}!\`;
+}
+
+const greet = (name) => \`خوش آمدید \${name}\`;</code></pre>
+                </div>
+            </div>`,
+        4: `<h1 class="text-4xl font-bold text-gray-800 mb-8">پروژه عملی</h1>
+            <p class="text-xl text-gray-700 mb-12">حالا یک وبسایت کامل بسازیم!</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;پروژه آکادمی کد&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;🎉 پروژه کامل&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>`
+    };
+    
+    document.getElementById('lessonContent').innerHTML = lessons[currentLesson] || lessons[1];
+    Prism.highlightAll();
+}
+
+function goToLesson(lesson) {
+    currentLesson = lesson;
+    loadCourse();
+}
+
+function prevLesson() { if(currentLesson > 1) { currentLesson--; loadCourse(); } }
+function nextLesson() { if(currentLesson < 4) { currentLesson++; loadCourse(); } }
+
+function downloadPDF() {
+    alert('PDF در حال دانلود... (در نسخه کامل پیاده‌سازی شده)');
+}
+
+function toggleMobileMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Init
+initCourses();
+showPage('index');
+</script>
+
+</body>
+</html>
